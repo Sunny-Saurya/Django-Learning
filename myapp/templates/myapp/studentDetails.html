@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+</head>
+<body>
+
+    <h1> <strong>Student Details</strong> : {{ name }}</h1>
+    <p>Age: {{ age }}</p>
+    <p>Email: {{ email }}</p>
+    <p>Course: {{ course }}</p>
+    <p>Skills: {{ skills|join:", " }}</p>
+    <p>Marks: {{ marks }}</p>
+
+    {% if marks >= 90 %}
+        <p><strong>Grade: A</strong></p>
+    {% elif marks >= 80 %}
+        <p><strong>Grade: B</strong></p>
+    {% elif marks >= 70 %}
+        <p><strong>Grade: C</strong></p>
+    {% else %}
+        <p><strong>Grade: D</strong></p>
+    {% endif %}
+
+</body>
+</html>
