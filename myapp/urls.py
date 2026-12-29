@@ -55,4 +55,11 @@ urlpatterns = [
     path('posts/<int:id>/edit/', views.update_post, name='update_post'),
     path('posts/<int:id>/delete/', views.delete_post, name='delete_post'),
     path('posts/search/', views.search_post, name='search_post'),
+    path('posts/search_results/', views.search_results, name='search_results'),
+    path('register_view_poll/', views.register_view_poll, name='register_view_poll'),
+    path('login_view_poll/', views.login_view_poll, name='login_view_poll'),
+    path('logout_view_poll/', views.logout_view_poll, name='logout_view_poll'),
+    path('poll_list/', views.poll_list, name='poll_list'),
+    path('poll_detail/<int:id>/', views.poll_detail, name='poll_detail'),
+    path('vote/<int:poll_id>/', views.vote_view, name='vote_view')
 ]   

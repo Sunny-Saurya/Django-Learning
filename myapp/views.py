@@ -631,4 +631,71 @@ def delete_cookie_view(request):
     response.delete_cookie('username')
     return response
 
-    
+def register_view_poll(request):
+    if request.method == "POST":
+        form = Registeration_Form(request.POST)
+
+        if form.is_valid():
+            form.save();
+            return redirect('register_success')
+
+    else : 
+        form = Registeration_Form()
+
+    return render(request, 'myapp/register_poll.html', {'form': form})
+
+def login_view_poll(request):
+    if request.method == "POST":
+        form = LoginForm(request.POST)
+
+        if form.is_valid():
+            email = form.cleaned_data['email']
+            password = form.cleaned_data['password']
+
+            user = authenticate(
+                request, 
+                email=email,
+                password=password
+            )
+
+            if user is not None:
+                Login(request, user)
+                return redirect('home_view')
+            else:
+                return render(request, 'myapp/login_poll.html', {'error': 'Invalid email or password'})
+
+    else:
+        form = LoginForm()
+
+    return render(request, 'myapp/login_poll.html', {'form': form})
+
+def logout_view_poll(request):
+    logout(request)
+    return redirect('login_view_poll')
+
+def poll_list(request):
+    polls = Poll.objects.all()
+    return render(request, 'myapp/poll_list.html', {'polls': polls})
+
+def poll_detail(request, id):
+    poll = Poll.objects.get(id=id)
+    return render(request, 'myapp/poll_detail.html', {'poll': poll})
+
+def vote_view(request, poll_id):
+    poll = Poll.objects.get(id=poll_id)
+
+    if request.method == "POST":
+        option_id = request.POST.get('option')
+        option = Option.objects.get(id=option_id)
+
+        Vote.objects.create(
+            user=request.user,
+            poll=poll,
+            option=option
+        )
+
+        return redirect('poll_detail', id=poll.id)
+
+    options = Option.objects.filter(poll=poll)
+    return render(request, 'myapp/vote.html', {'poll': poll, 'options': options})
+

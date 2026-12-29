@@ -108,3 +108,38 @@ class Review(models.Model):
 
     def __str__(self):
         return f"Review by {self.user.username} for {self.product.name}"
+
+class Poll(models.Model):
+    question = models.CharField(max_length=500)
+    create_at = models.DateField()
+
+    def __str__(self):
+        return self.question
+
+class Option(models.Model):
+    poll = models.ForeignKey(
+        Poll,
+        on_delete = models.CASCADE
+    )
+
+    def __str__(self):
+        return self.poll.question
+
+class Vote(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete = models.CASCADE
+    )
+
+    poll = models.ForeignKey(
+        Poll,
+        on_delete = models.CASCADE
+    )
+
+    option = models.ForeignKey(
+        Option,
+        on_delete = models.CASCADE
+    )
+
+    def __str__(self):
+        return self.user.username
