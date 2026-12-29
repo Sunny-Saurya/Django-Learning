@@ -60,4 +60,20 @@ class ProductForm(forms.ModelForm):
         model = Product
         fields = '__all__'
 
-        
+
+
+
+
+
+
+
+
+class Registeration_Form(forms.Form):
+    username = forms.CharField(max_length=100)
+    email = form.EmailField()
+    password = form.CharField()
+
+class Login_Form(forms.Form):
+    email = form.EmailField()
+    password = form.CharField()
+
