@@ -699,3 +699,19 @@ def vote_view(request, poll_id):
     options = Option.objects.filter(poll=poll)
     return render(request, 'myapp/vote.html', {'poll': poll, 'options': options})
 
+def welcome_view(request):
+    if request.method == "POST":
+        form = Greet_form(request.POST)
+
+        if form.is_valid():
+            name = form.cleaned_data['name']
+            age = form.cleaned_data['age']
+            email = form.cleaned_data['email']
+
+            return HttpResponse(
+                f"""
+                Welcome, {name}!<br>
+                Age: {age}<br>
+                Email: {email}
+                """
+            )
